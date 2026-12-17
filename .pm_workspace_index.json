@@ -1,26 +1,495 @@
 {
-  "builtAt": "2026-07-28T11:31:51.310Z",
+  "builtAt": "2026-12-17T21:28:28.109Z",
   "symbols": [
     {
-      "name": "/api/index",
-      "kind": "endpoint",
-      "file": "RagBackend/Program.cs",
-      "line": 33,
-      "preview": "app.MapPost(\"/api/index\", async (string content, IVectorStoreService vectorStore, IEmbeddingService embedding) =>"
+      "name": "UploadJobsService",
+      "kind": "service",
+      "file": "rag-frontend/src/app/services/upload-jobs.service.ts",
+      "line": 9,
+      "preview": "export class UploadJobsService {"
     },
     {
-      "name": "/api/upload-pdf",
-      "kind": "endpoint",
-      "file": "RagBackend/Program.cs",
+      "name": "jobs",
+      "kind": "computed",
+      "file": "rag-frontend/src/app/services/upload-jobs.service.ts",
+      "line": 16,
+      "preview": "jobs = computed(() => Array.from(this.jobsMap().values()).reverse());"
+    },
+    {
+      "name": "constructor",
+      "kind": "method",
+      "file": "rag-frontend/src/app/services/upload-jobs.service.ts",
+      "line": 18,
+      "preview": "constructor(private api: RagApiService, private toast: ToastService) {}"
+    },
+    {
+      "name": "startUpload",
+      "kind": "method",
+      "file": "rag-frontend/src/app/services/upload-jobs.service.ts",
+      "line": 20,
+      "preview": "startUpload(file: File): void {"
+    },
+    {
+      "name": "if",
+      "kind": "method",
+      "file": "rag-frontend/src/app/services/upload-jobs.service.ts",
       "line": 54,
-      "preview": "app.MapPost(\"/api/upload-pdf\", async (HttpRequest request, IVectorStoreService vectorStore, IEmbeddingService embedding)"
+      "preview": "if (job.status === 'Completed') {"
     },
     {
-      "name": "/api/search",
-      "kind": "endpoint",
-      "file": "RagBackend/Program.cs",
-      "line": 102,
-      "preview": "app.MapGet(\"/api/search\", async (string query, IVectorStoreService vectorStore, IEmbeddingService embedding) =>"
+      "name": "if",
+      "kind": "method",
+      "file": "rag-frontend/src/app/services/upload-jobs.service.ts",
+      "line": 77,
+      "preview": "if (handle !== undefined) {"
+    },
+    {
+      "name": "Toast",
+      "kind": "interface",
+      "file": "rag-frontend/src/app/services/toast.service.ts",
+      "line": 3,
+      "preview": "export interface Toast {"
+    },
+    {
+      "name": "ToastService",
+      "kind": "service",
+      "file": "rag-frontend/src/app/services/toast.service.ts",
+      "line": 12,
+      "preview": "export class ToastService {"
+    },
+    {
+      "name": "toasts",
+      "kind": "signal",
+      "file": "rag-frontend/src/app/services/toast.service.ts",
+      "line": 13,
+      "preview": "toasts = signal<Toast[]>([]);"
+    },
+    {
+      "name": "show",
+      "kind": "method",
+      "file": "rag-frontend/src/app/services/toast.service.ts",
+      "line": 15,
+      "preview": "show(toast: Omit<Toast, 'id'>, durationMs = 7000): void {"
+    },
+    {
+      "name": "dismiss",
+      "kind": "method",
+      "file": "rag-frontend/src/app/services/toast.service.ts",
+      "line": 21,
+      "preview": "dismiss(id: number): void {"
+    },
+    {
+      "name": "RagApiService",
+      "kind": "service",
+      "file": "rag-frontend/src/app/services/rag-api.service.ts",
+      "line": 8,
+      "preview": "export class RagApiService {"
+    },
+    {
+      "name": "constructor",
+      "kind": "method",
+      "file": "rag-frontend/src/app/services/rag-api.service.ts",
+      "line": 11,
+      "preview": "constructor(private http: HttpClient) {}"
+    },
+    {
+      "name": "uploadPdf",
+      "kind": "method",
+      "file": "rag-frontend/src/app/services/rag-api.service.ts",
+      "line": 13,
+      "preview": "uploadPdf(file: File): Observable<UploadJobStarted> {"
+    },
+    {
+      "name": "getUploadStatus",
+      "kind": "method",
+      "file": "rag-frontend/src/app/services/rag-api.service.ts",
+      "line": 19,
+      "preview": "getUploadStatus(jobId: string): Observable<UploadJob> {"
+    },
+    {
+      "name": "search",
+      "kind": "method",
+      "file": "rag-frontend/src/app/services/rag-api.service.ts",
+      "line": 23,
+      "preview": "search(query: string): Observable<SearchResult[]> {"
+    },
+    {
+      "name": "ask",
+      "kind": "method",
+      "file": "rag-frontend/src/app/services/rag-api.service.ts",
+      "line": 27,
+      "preview": "ask(question: string): Observable<AskResponse> {"
+    },
+    {
+      "name": "listDocuments",
+      "kind": "method",
+      "file": "rag-frontend/src/app/services/rag-api.service.ts",
+      "line": 31,
+      "preview": "listDocuments(): Observable<DocumentSummary[]> {"
+    },
+    {
+      "name": "deleteDocument",
+      "kind": "method",
+      "file": "rag-frontend/src/app/services/rag-api.service.ts",
+      "line": 35,
+      "preview": "deleteDocument(source: string): Observable<string> {"
+    },
+    {
+      "name": "CachedChat",
+      "kind": "interface",
+      "file": "rag-frontend/src/app/services/chat-cache.service.ts",
+      "line": 4,
+      "preview": "export interface CachedChat {"
+    },
+    {
+      "name": "ChatCacheService",
+      "kind": "service",
+      "file": "rag-frontend/src/app/services/chat-cache.service.ts",
+      "line": 11,
+      "preview": "export class ChatCacheService {"
+    },
+    {
+      "name": "constructor",
+      "kind": "method",
+      "file": "rag-frontend/src/app/services/chat-cache.service.ts",
+      "line": 16,
+      "preview": "constructor() {}"
+    },
+    {
+      "name": "saveChat",
+      "kind": "method",
+      "file": "rag-frontend/src/app/services/chat-cache.service.ts",
+      "line": 18,
+      "preview": "saveChat(question: string, response: AskResponse): void {"
+    },
+    {
+      "name": "getHistory",
+      "kind": "method",
+      "file": "rag-frontend/src/app/services/chat-cache.service.ts",
+      "line": 39,
+      "preview": "getHistory(): CachedChat[] {"
+    },
+    {
+      "name": "clearHistory",
+      "kind": "method",
+      "file": "rag-frontend/src/app/services/chat-cache.service.ts",
+      "line": 54,
+      "preview": "clearHistory(): void {"
+    },
+    {
+      "name": "deleteChat",
+      "kind": "method",
+      "file": "rag-frontend/src/app/services/chat-cache.service.ts",
+      "line": 62,
+      "preview": "deleteChat(timestamp: number): void {"
+    },
+    {
+      "name": "savePendingQuestion",
+      "kind": "method",
+      "file": "rag-frontend/src/app/services/chat-cache.service.ts",
+      "line": 72,
+      "preview": "savePendingQuestion(question: string): void {"
+    },
+    {
+      "name": "clearPendingQuestion",
+      "kind": "method",
+      "file": "rag-frontend/src/app/services/chat-cache.service.ts",
+      "line": 89,
+      "preview": "clearPendingQuestion(): void {"
+    },
+    {
+      "name": "Upload",
+      "kind": "component",
+      "file": "rag-frontend/src/app/pages/upload/upload.ts",
+      "line": 11,
+      "preview": "export class Upload {"
+    },
+    {
+      "name": "selectedFile",
+      "kind": "signal",
+      "file": "rag-frontend/src/app/pages/upload/upload.ts",
+      "line": 12,
+      "preview": "selectedFile = signal<File | null>(null);"
+    },
+    {
+      "name": "constructor",
+      "kind": "method",
+      "file": "rag-frontend/src/app/pages/upload/upload.ts",
+      "line": 14,
+      "preview": "constructor(public jobsService: UploadJobsService) {}"
+    },
+    {
+      "name": "onFileSelected",
+      "kind": "method",
+      "file": "rag-frontend/src/app/pages/upload/upload.ts",
+      "line": 16,
+      "preview": "onFileSelected(event: Event): void {"
+    },
+    {
+      "name": "upload",
+      "kind": "method",
+      "file": "rag-frontend/src/app/pages/upload/upload.ts",
+      "line": 21,
+      "preview": "upload(): void {"
+    },
+    {
+      "name": "if",
+      "kind": "method",
+      "file": "rag-frontend/src/app/pages/upload/upload.ts",
+      "line": 23,
+      "preview": "if (!file) {"
+    },
+    {
+      "name": "progressPercent",
+      "kind": "method",
+      "file": "rag-frontend/src/app/pages/upload/upload.ts",
+      "line": 30,
+      "preview": "progressPercent(job: UploadJob): number {"
+    },
+    {
+      "name": "if",
+      "kind": "method",
+      "file": "rag-frontend/src/app/pages/upload/upload.ts",
+      "line": 31,
+      "preview": "if (job.totalChunks === 0) {"
+    },
+    {
+      "name": "Documents",
+      "kind": "component",
+      "file": "rag-frontend/src/app/pages/documents/documents.ts",
+      "line": 11,
+      "preview": "export class Documents implements OnInit {"
+    },
+    {
+      "name": "documents",
+      "kind": "signal",
+      "file": "rag-frontend/src/app/pages/documents/documents.ts",
+      "line": 12,
+      "preview": "documents = signal<DocumentSummary[]>([]);"
+    },
+    {
+      "name": "isLoading",
+      "kind": "signal",
+      "file": "rag-frontend/src/app/pages/documents/documents.ts",
+      "line": 13,
+      "preview": "isLoading = signal(false);"
+    },
+    {
+      "name": "errorMessage",
+      "kind": "signal",
+      "file": "rag-frontend/src/app/pages/documents/documents.ts",
+      "line": 14,
+      "preview": "errorMessage = signal<string | null>(null);"
+    },
+    {
+      "name": "deletingSource",
+      "kind": "signal",
+      "file": "rag-frontend/src/app/pages/documents/documents.ts",
+      "line": 15,
+      "preview": "deletingSource = signal<string | null>(null);"
+    },
+    {
+      "name": "constructor",
+      "kind": "method",
+      "file": "rag-frontend/src/app/pages/documents/documents.ts",
+      "line": 17,
+      "preview": "constructor(private api: RagApiService) {}"
+    },
+    {
+      "name": "ngOnInit",
+      "kind": "method",
+      "file": "rag-frontend/src/app/pages/documents/documents.ts",
+      "line": 19,
+      "preview": "ngOnInit(): void {"
+    },
+    {
+      "name": "refresh",
+      "kind": "method",
+      "file": "rag-frontend/src/app/pages/documents/documents.ts",
+      "line": 23,
+      "preview": "refresh(): void {"
+    },
+    {
+      "name": "delete",
+      "kind": "method",
+      "file": "rag-frontend/src/app/pages/documents/documents.ts",
+      "line": 39,
+      "preview": "delete(source: string): void {"
+    },
+    {
+      "name": "ToastContainer",
+      "kind": "component",
+      "file": "rag-frontend/src/app/components/toast-container/toast-container.ts",
+      "line": 10,
+      "preview": "export class ToastContainer {"
+    },
+    {
+      "name": "constructor",
+      "kind": "method",
+      "file": "rag-frontend/src/app/components/toast-container/toast-container.ts",
+      "line": 11,
+      "preview": "constructor(public toastService: ToastService) {}"
+    },
+    {
+      "name": "App",
+      "kind": "component",
+      "file": "rag-frontend/src/app/app.ts",
+      "line": 11,
+      "preview": "export class App {"
+    },
+    {
+      "name": "Ask",
+      "kind": "component",
+      "file": "rag-frontend/src/app/pages/ask/ask.ts",
+      "line": 14,
+      "preview": "export class Ask implements OnInit, OnDestroy {"
+    },
+    {
+      "name": "question",
+      "kind": "signal",
+      "file": "rag-frontend/src/app/pages/ask/ask.ts",
+      "line": 15,
+      "preview": "question = signal('');"
+    },
+    {
+      "name": "isLoading",
+      "kind": "signal",
+      "file": "rag-frontend/src/app/pages/ask/ask.ts",
+      "line": 16,
+      "preview": "isLoading = signal(false);"
+    },
+    {
+      "name": "response",
+      "kind": "signal",
+      "file": "rag-frontend/src/app/pages/ask/ask.ts",
+      "line": 17,
+      "preview": "response = signal<AskResponse | null>(null);"
+    },
+    {
+      "name": "errorMessage",
+      "kind": "signal",
+      "file": "rag-frontend/src/app/pages/ask/ask.ts",
+      "line": 18,
+      "preview": "errorMessage = signal<string | null>(null);"
+    },
+    {
+      "name": "constructor",
+      "kind": "method",
+      "file": "rag-frontend/src/app/pages/ask/ask.ts",
+      "line": 21,
+      "preview": "constructor(private api: RagApiService, private chatCache: ChatCacheService) {}"
+    },
+    {
+      "name": "ngOnInit",
+      "kind": "method",
+      "file": "rag-frontend/src/app/pages/ask/ask.ts",
+      "line": 23,
+      "preview": "ngOnInit(): void {"
+    },
+    {
+      "name": "if",
+      "kind": "method",
+      "file": "rag-frontend/src/app/pages/ask/ask.ts",
+      "line": 26,
+      "preview": "if (pendingQuestion) {"
+    },
+    {
+      "name": "if",
+      "kind": "method",
+      "file": "rag-frontend/src/app/pages/ask/ask.ts",
+      "line": 35,
+      "preview": "if (latestChat) {"
+    },
+    {
+      "name": "ngOnDestroy",
+      "kind": "method",
+      "file": "rag-frontend/src/app/pages/ask/ask.ts",
+      "line": 41,
+      "preview": "ngOnDestroy(): void {"
+    },
+    {
+      "name": "displayId",
+      "kind": "method",
+      "file": "rag-frontend/src/app/pages/ask/ask.ts",
+      "line": 46,
+      "preview": "displayId(id: string): string {"
+    },
+    {
+      "name": "reset",
+      "kind": "method",
+      "file": "rag-frontend/src/app/pages/ask/ask.ts",
+      "line": 51,
+      "preview": "reset(): void {"
+    },
+    {
+      "name": "ask",
+      "kind": "method",
+      "file": "rag-frontend/src/app/pages/ask/ask.ts",
+      "line": 58,
+      "preview": "ask(): void {"
+    },
+    {
+      "name": "if",
+      "kind": "method",
+      "file": "rag-frontend/src/app/pages/ask/ask.ts",
+      "line": 60,
+      "preview": "if (!q) {"
+    },
+    {
+      "name": "if",
+      "kind": "method",
+      "file": "rag-frontend/src/app/pages/ask/ask.ts",
+      "line": 65,
+      "preview": "if (this.currentSubscription) {"
+    },
+    {
+      "name": "SearchResult",
+      "kind": "interface",
+      "file": "rag-frontend/src/app/models/rag.models.ts",
+      "line": 1,
+      "preview": "export interface SearchResult {"
+    },
+    {
+      "name": "AskSource",
+      "kind": "interface",
+      "file": "rag-frontend/src/app/models/rag.models.ts",
+      "line": 7,
+      "preview": "export interface AskSource {"
+    },
+    {
+      "name": "AskResponse",
+      "kind": "interface",
+      "file": "rag-frontend/src/app/models/rag.models.ts",
+      "line": 12,
+      "preview": "export interface AskResponse {"
+    },
+    {
+      "name": "DocumentSummary",
+      "kind": "interface",
+      "file": "rag-frontend/src/app/models/rag.models.ts",
+      "line": 17,
+      "preview": "export interface DocumentSummary {"
+    },
+    {
+      "name": "UploadJobStarted",
+      "kind": "interface",
+      "file": "rag-frontend/src/app/models/rag.models.ts",
+      "line": 22,
+      "preview": "export interface UploadJobStarted {"
+    },
+    {
+      "name": "UploadJobStatus",
+      "kind": "type",
+      "file": "rag-frontend/src/app/models/rag.models.ts",
+      "line": 26,
+      "preview": "export type UploadJobStatus = 'Queued' | 'Processing' | 'Completed' | 'Failed';"
+    },
+    {
+      "name": "UploadJob",
+      "kind": "interface",
+      "file": "rag-frontend/src/app/models/rag.models.ts",
+      "line": 28,
+      "preview": "export interface UploadJob {"
     },
     {
       "name": "VectorStoreService",
@@ -33,8 +502,71 @@
       "name": "UpsertAsync",
       "kind": "method",
       "file": "RagBackend/Services/VectorStoreService.cs",
-      "line": 16,
+      "line": 76,
       "preview": "public async Task UpsertAsync(string collectionName, string id, float[] vector, Dictionary<string, object> metadata)"
+    },
+    {
+      "name": "UpsertBatchAsync",
+      "kind": "method",
+      "file": "RagBackend/Services/VectorStoreService.cs",
+      "line": 82,
+      "preview": "public async Task UpsertBatchAsync(string collectionName, IEnumerable<(string Id, float[] Vector, Dictionary<string, obj"
+    },
+    {
+      "name": "DeleteBySourceAsync",
+      "kind": "method",
+      "file": "RagBackend/Services/VectorStoreService.cs",
+      "line": 123,
+      "preview": "public async Task<ulong> DeleteBySourceAsync(string collectionName, string source)"
+    },
+    {
+      "name": "RerankingService",
+      "kind": "class",
+      "file": "RagBackend/Services/RerankingService.cs",
+      "line": 4,
+      "preview": "public class RerankingService : IRerankingService"
+    },
+    {
+      "name": "RerankResponse",
+      "kind": "class",
+      "file": "RagBackend/Services/RerankingService.cs",
+      "line": 102,
+      "preview": "private class RerankResponse"
+    },
+    {
+      "name": "RerankResult",
+      "kind": "class",
+      "file": "RagBackend/Services/RerankingService.cs",
+      "line": 107,
+      "preview": "private class RerankResult"
+    },
+    {
+      "name": "QueuedHostedService",
+      "kind": "class",
+      "file": "RagBackend/Services/QueuedHostedService.cs",
+      "line": 1,
+      "preview": "public class QueuedHostedService : BackgroundService"
+    },
+    {
+      "name": "JobStore",
+      "kind": "class",
+      "file": "RagBackend/Services/JobStore.cs",
+      "line": 3,
+      "preview": "public class JobStore : IJobStore"
+    },
+    {
+      "name": "Create",
+      "kind": "method",
+      "file": "RagBackend/Services/JobStore.cs",
+      "line": 7,
+      "preview": "public DocumentJob Create(string fileName)"
+    },
+    {
+      "name": "Update",
+      "kind": "method",
+      "file": "RagBackend/Services/JobStore.cs",
+      "line": 16,
+      "preview": "public void Update(string id, Action<DocumentJob> update)"
     },
     {
       "name": "IVectorStoreService",
@@ -44,11 +576,53 @@
       "preview": "public interface IVectorStoreService"
     },
     {
+      "name": "IRerankingService",
+      "kind": "interface",
+      "file": "RagBackend/Services/IRerankingService.cs",
+      "line": 3,
+      "preview": "public interface IRerankingService"
+    },
+    {
+      "name": "RerankedResult",
+      "kind": "record",
+      "file": "RagBackend/Services/IRerankingService.cs",
+      "line": 8,
+      "preview": "public record RerankedResult(string Id, double Score, Dictionary<string, object> Metadata, double RerankScore = 0);"
+    },
+    {
+      "name": "IJobStore",
+      "kind": "interface",
+      "file": "RagBackend/Services/IJobStore.cs",
+      "line": 1,
+      "preview": "public interface IJobStore"
+    },
+    {
       "name": "IEmbeddingService",
       "kind": "interface",
       "file": "RagBackend/Services/IEmbeddingService.cs",
       "line": 4,
       "preview": "public interface IEmbeddingService"
+    },
+    {
+      "name": "IChatService",
+      "kind": "interface",
+      "file": "RagBackend/Services/IChatService.cs",
+      "line": 3,
+      "preview": "public interface IChatService"
+    },
+    {
+      "name": "IBackgroundTaskQueue",
+      "kind": "interface",
+      "file": "RagBackend/Services/IBackgroundTaskQueue.cs",
+      "line": 1,
+      "preview": "public interface IBackgroundTaskQueue"
+    },
+    {
+      "name": "EmbeddingTaskType",
+      "kind": "enum",
+      "file": "RagBackend/Services/EmbeddingTaskType.cs",
+      "line": 5,
+      "preview": "public enum EmbeddingTaskType"
     },
     {
       "name": "EmbeddingService",
@@ -61,15 +635,113 @@
       "name": "GenerateAsync",
       "kind": "method",
       "file": "RagBackend/Services/EmbeddingService.cs",
-      "line": 19,
-      "preview": "public async Task<float[]> GenerateAsync(string text)"
+      "line": 27,
+      "preview": "public async Task<float[]> GenerateAsync(string text, EmbeddingTaskType taskType = EmbeddingTaskType.Document)"
     },
     {
       "name": "Dispose",
       "kind": "method",
       "file": "RagBackend/Services/EmbeddingService.cs",
-      "line": 169,
+      "line": 262,
       "preview": "public void Dispose()"
+    },
+    {
+      "name": "JobStatus",
+      "kind": "enum",
+      "file": "RagBackend/Services/DocumentJob.cs",
+      "line": 1,
+      "preview": "public enum JobStatus { Queued, Processing, Completed, Failed }"
+    },
+    {
+      "name": "DocumentJob",
+      "kind": "class",
+      "file": "RagBackend/Services/DocumentJob.cs",
+      "line": 3,
+      "preview": "public class DocumentJob"
+    },
+    {
+      "name": "ChatService",
+      "kind": "class",
+      "file": "RagBackend/Services/ChatService.cs",
+      "line": 4,
+      "preview": "public class ChatService : IChatService, IDisposable"
+    },
+    {
+      "name": "AskAsync",
+      "kind": "method",
+      "file": "RagBackend/Services/ChatService.cs",
+      "line": 15,
+      "preview": "public async Task<string> AskAsync(string question, string context)"
+    },
+    {
+      "name": "Dispose",
+      "kind": "method",
+      "file": "RagBackend/Services/ChatService.cs",
+      "line": 47,
+      "preview": "public void Dispose()"
+    },
+    {
+      "name": "BackgroundTaskQueue",
+      "kind": "class",
+      "file": "RagBackend/Services/BackgroundTaskQueue.cs",
+      "line": 3,
+      "preview": "public class BackgroundTaskQueue : IBackgroundTaskQueue"
+    },
+    {
+      "name": "QueueBackgroundWorkItem",
+      "kind": "method",
+      "file": "RagBackend/Services/BackgroundTaskQueue.cs",
+      "line": 7,
+      "preview": "public void QueueBackgroundWorkItem(Func<CancellationToken, Task> workItem)"
+    },
+    {
+      "name": "/api/index",
+      "kind": "endpoint",
+      "file": "RagBackend/Program.cs",
+      "line": 67,
+      "preview": "app.MapPost(\"/api/index\", async (string content, IVectorStoreService vectorStore, IEmbeddingService embedding) =>"
+    },
+    {
+      "name": "/api/upload-pdf",
+      "kind": "endpoint",
+      "file": "RagBackend/Program.cs",
+      "line": 88,
+      "preview": "app.MapPost(\"/api/upload-pdf\", async (IFormFile file, IVectorStoreService vectorStore, IEmbeddingService embedding, IJob"
+    },
+    {
+      "name": "/api/upload-status/{jobId}",
+      "kind": "endpoint",
+      "file": "RagBackend/Program.cs",
+      "line": 224,
+      "preview": "app.MapGet(\"/api/upload-status/{jobId}\", (string jobId, IJobStore jobStore) =>"
+    },
+    {
+      "name": "/api/search",
+      "kind": "endpoint",
+      "file": "RagBackend/Program.cs",
+      "line": 241,
+      "preview": "app.MapGet(\"/api/search\", async (string query, IVectorStoreService vectorStore, IEmbeddingService embedding, string? sou"
+    },
+    {
+      "name": "/api/ask",
+      "kind": "endpoint",
+      "file": "RagBackend/Program.cs",
+      "line": 248,
+      "preview": "app.MapGet(\"/api/ask\", async (string question, IVectorStoreService vectorStore, IEmbeddingService embedding, IChatServic"
+    },
+    {
+      "name": "/api/documents",
+      "kind": "endpoint",
+      "file": "RagBackend/Program.cs",
+      "line": 273,
+      "preview": "app.MapGet(\"/api/documents\", async (IVectorStoreService vectorStore) =>"
+    },
+    {
+      "name": "/api/documents/{source}",
+      "kind": "endpoint",
+      "file": "RagBackend/Program.cs",
+      "line": 279,
+      "preview": "app.MapDelete(\"/api/documents/{source}\", async (string source, IVectorStoreService vectorStore) =>"
     }
   ]
 }

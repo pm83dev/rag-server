@@ -1,5 +1,5 @@
-using Qdrant.Client;
 using System.Text.Json;
+using Qdrant.Client;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -20,6 +20,9 @@ builder.Services.AddSingleton<IVectorStoreService, VectorStoreService>();
 
 // 3. Configura Chat Service con llama.cpp (OpenAI-compatible /v1/chat/completions)
 builder.Services.AddSingleton<IChatService, ChatService>();
+
+// 3a. Configura Reranking Service per migliorare la qualità dei risultati
+builder.Services.AddSingleton<IRerankingService, RerankingService>();
 
 // 3b. Coda di lavori in background per l'indicizzazione asincrona dei documenti
 // (normative molto grandi impiegherebbero troppo per stare dentro una singola richiesta HTTP/proxy).
@@ -242,7 +245,7 @@ app.MapGet("/api/search", async (string query, IVectorStoreService vectorStore, 
     return Results.Ok(results.Select(r => new { r.Id, r.Score, r.Metadata }));
 });
 
-app.MapGet("/api/ask", async (string question, IVectorStoreService vectorStore, IEmbeddingService embedding, IChatService chat) =>
+app.MapGet("/api/ask", async (string question, IVectorStoreService vectorStore, IEmbeddingService embedding, IChatService chat, IRerankingService reranker) =>
 {
     var vector = await embedding.GenerateAsync(question, EmbeddingTaskType.Query);
     var results = await vectorStore.SearchAcrossSourcesAsync("documents", vector, queryText: question, perSourceLimit: 3);
@@ -250,13 +253,20 @@ app.MapGet("/api/ask", async (string question, IVectorStoreService vectorStore, 
     if (results.Count == 0)
         return Results.Ok(new { answer = "Nessun documento indicizzato è rilevante per questa domanda.", sources = Array.Empty<object>() });
 
-    var context = string.Join("\n\n---\n\n", results.Select(r => r.Metadata.GetValueOrDefault("content", "")));
+    // Applica il reranking per migliorare la qualità dei risultati
+    var rerankedResults = await reranker.RerankAsync(question,
+
+        results.Select(r => new RerankedResult(r.Id, r.Score, r.Metadata)).ToList(),
+
+        topN: 3);
+
+    var context = string.Join("\n\n---\n\n", rerankedResults.Select(r => r.Metadata.GetValueOrDefault("content", "")));
     var answer = await chat.AskAsync(question, context);
 
     return Results.Ok(new
     {
         answer,
-        sources = results.Select(r => new { r.Id, r.Score })
+        sources = rerankedResults.Select(r => new { r.Id, r.Score, r.RerankScore })
     });
 });
 
