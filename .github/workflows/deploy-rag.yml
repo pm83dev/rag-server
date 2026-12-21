@@ -1,0 +1,77 @@
+# CI/CD app RAG: build su ogni PR, deploy su IIS (server-pm-software)
+# a ogni push su main, tramite runner self-hosted sul server.
+# Il pulsante manuale (workflow_dispatch) serve a ripubblicare la stessa
+# versione senza un commit vuoto.
+name: CI/CD RAG
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-rag-prod
+  cancel-in-progress: false
+
+env:
+  BACKEND_PROJECT: RagBackend/RagBackend.csproj
+  FRONTEND_DIR: rag-frontend
+  FRONTEND_DIST: rag-frontend/dist/rag-frontend/browser
+
+jobs:
+  build:
+    name: Build backend e frontend
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Build backend (.NET 8)
+        run: dotnet build $BACKEND_PROJECT -c Release
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: rag-frontend/package-lock.json
+
+      - name: Build frontend (Angular)
+        working-directory: ${{ env.FRONTEND_DIR }}
+        run: |
+          npm ci
+          npm run build -- --configuration production
+
+  deploy:
+    name: Deploy su IIS
+    needs: build
+    if: github.event_name != 'pull_request'
+    runs-on: [self-hosted, windows, rag-prod]
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Publish backend in staging
+        shell: powershell
+        run: |
+          dotnet publish $env:BACKEND_PROJECT -c Release -o "$env:RUNNER_TEMP\rag-backend-staging"
+
+      - name: Build frontend
+        shell: powershell
+        working-directory: ${{ env.FRONTEND_DIR }}
+        run: |
+          npm ci
+          npm run build -- --configuration production
+
+      - name: Deploy backend su IIS (porta 5001)
+        shell: powershell
+        run: |
+          .\deploy\deploy-backend.ps1 -Source "$env:RUNNER_TEMP\rag-backend-staging"
+
+      - name: Deploy frontend su IIS (porta 5005)
+        shell: powershell
+        run: |
+          .\deploy\deploy-frontend.ps1 -Source $env:FRONTEND_DIST
