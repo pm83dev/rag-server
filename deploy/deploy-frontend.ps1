@@ -25,3 +25,6 @@ $r = Invoke-WebRequest -Uri $HealthUrl -UseBasicParsing -TimeoutSec 10
 if ($r.StatusCode -ge 400) { throw "Health check fallito: $($r.StatusCode) su $HealthUrl" }
 
 Write-Host "Frontend OK ($($r.StatusCode)). Backup: $backup"
+# robocopy esce con 1 quando ha copiato file: senza exit esplicito
+# PowerShell riporta quel codice e GitHub Actions segna lo step fallito.
+exit 0
